@@ -1,12 +1,12 @@
-﻿using FitPass.Api.Controllers.Requests;
-using FitPass.Application.DTOs.Students;
-using FitPass.Application.UseCases;
+﻿using FitPass.Api.Controllers.Admin.Requests;
+using FitPass.Application.DTOs.Admin.Students;
+using FitPass.Application.UseCases.Admin;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
-[Route("api/v1/student")]
-[Authorize]
+[Route("api/v1/admin/students")]
+[Authorize(Roles = "Admin")]
 public class StudentController : ControllerBase
 {
     private readonly CreateStudentUseCase _createStudentUseCase;
@@ -30,7 +30,6 @@ public class StudentController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Create(CreateStudentRequest request)
     {
         if (!ModelState.IsValid)
@@ -51,7 +50,6 @@ public class StudentController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    [Authorize(Roles = "Admin,User")]
     public async Task<IActionResult> GetById(Guid id)
     {
         var student = await _getByIdUseCase.Execute(id);
@@ -59,7 +57,6 @@ public class StudentController : ControllerBase
     }
 
     [HttpGet]
-    [Authorize(Roles = "Admin,User")]
     public async Task<IActionResult> GetAll()
     {
         var students = await _getAllStudentsUseCase.Execute();
@@ -67,7 +64,6 @@ public class StudentController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Desactivate(Guid id)
     {
         await _desactivateStudentUseCase.Execute(id);
@@ -75,7 +71,6 @@ public class StudentController : ControllerBase
     }
 
     [HttpPost("{id}/restore")]
-    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Restore(Guid id)
     {
         await _reactiveStudentUseCase.Execute(id);

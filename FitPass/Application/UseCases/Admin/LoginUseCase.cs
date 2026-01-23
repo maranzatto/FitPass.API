@@ -1,7 +1,9 @@
-﻿using FitPass.Application.Interfaces.Repositories;
+﻿
+using FitPass.Application.Interfaces.Repositories.Admin;
+using FitPass.Application.Interfaces.Repositories.Users;
 using FitPass.Application.Interfaces.Security;
 
-namespace FitPass.Application.UseCases
+namespace FitPass.Application.UseCases.Admin
 {
     public class LoginUseCase
     {
@@ -9,14 +11,11 @@ namespace FitPass.Application.UseCases
         private readonly IPasswordHasher _passwordHasher;
         private readonly ITokenService _tokenService;
 
-        public LoginUseCase(
-            IUserRepository userRepository,
-            IPasswordHasher passwordHasher,
-            ITokenService tokenService)
+        public LoginUseCase(IUserRepository userRepository, IPasswordHasher passwordHasher, ITokenService tokenService)
         {
-            _userRepository = userRepository;
-            _passwordHasher = passwordHasher;
-            _tokenService = tokenService;
+            _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
+            _passwordHasher = passwordHasher ?? throw new ArgumentNullException(nameof(passwordHasher));
+            _tokenService = tokenService ?? throw new ArgumentNullException(nameof(tokenService));
         }
 
         public async Task<string> ExecuteAsync(string email, string password)

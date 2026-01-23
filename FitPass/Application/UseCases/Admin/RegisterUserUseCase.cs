@@ -1,21 +1,19 @@
-﻿using FitPass.Application.DTOs;
-using FitPass.Application.Interfaces.Repositories;
+﻿using FitPass.Application.DTOs.Admin.User;
+using FitPass.Application.Interfaces.Repositories.Admin;
 using FitPass.Application.Interfaces.Security;
 using FitPass.Domain.Entities;
 
-namespace FitPass.Application.UseCases
+namespace FitPass.Application.UseCases.Admin
 {
     public class RegisterUserUseCase
     {
         private readonly IUserRepository _userRepository;
         private readonly IPasswordHasher _passwordHasher;
 
-        public RegisterUserUseCase(
-            IUserRepository userRepository,
-            IPasswordHasher passwordHasher)
+        public RegisterUserUseCase(IUserRepository userRepository, IPasswordHasher passwordHasher)
         {
-            _userRepository = userRepository;
-            _passwordHasher = passwordHasher;
+            _userRepository = userRepository ?? throw new ArgumentNullException(nameof(userRepository));
+            _passwordHasher = passwordHasher ?? throw new ArgumentNullException(nameof(passwordHasher));
         }
 
         public async Task ExecuteAsync(RegisterUserRequest request)

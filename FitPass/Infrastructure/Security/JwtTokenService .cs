@@ -13,7 +13,7 @@ namespace FitPass.Infrastructure.Security
 
         public JwtTokenService(IConfiguration config)
         {
-            _config = config;
+            _config = config ?? throw new ArgumentNullException(nameof(config));
         }
 
         public string GenerateToken(Guid userId, string email, Roles role)
@@ -21,8 +21,10 @@ namespace FitPass.Infrastructure.Security
             var claims = new[]
             {
                 new Claim(JwtRegisteredClaimNames.Sub, userId.ToString()),
+                new Claim(ClaimTypes.NameIdentifier, userId.ToString()),
                 new Claim(JwtRegisteredClaimNames.Email, email),
-                new Claim(ClaimTypes.Role, role.ToString())
+                new Claim(ClaimTypes.Role, role.ToString()),
+                new Claim("account_type", role.ToString())
             };
 
             var key = new SymmetricSecurityKey(

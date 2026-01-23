@@ -1,7 +1,7 @@
-﻿using FitPass.Application.DTOs.Students;
-using FitPass.Application.Interfaces.Repositories;
+﻿using FitPass.Application.DTOs.Admin.Students;
+using FitPass.Application.Interfaces.Repositories.Admin;
 
-namespace FitPass.Application.UseCases
+namespace FitPass.Application.UseCases.Admin
 {
     public class GetAllStudentsUseCase
     {

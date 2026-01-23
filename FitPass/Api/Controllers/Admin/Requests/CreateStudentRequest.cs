@@ -1,6 +1,6 @@
 ﻿using FitPass.Domain.Enums;
 
-namespace FitPass.Api.Controllers.Requests
+namespace FitPass.Api.Controllers.Admin.Requests
 {
     public class CreateStudentRequest
     {

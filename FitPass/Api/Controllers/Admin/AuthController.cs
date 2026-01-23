@@ -1,8 +1,8 @@
-﻿using FitPass.Application.DTOs;
-using FitPass.Application.UseCases;
+﻿using FitPass.Application.DTOs.Admin.User;
+using FitPass.Application.UseCases.Admin;
 using Microsoft.AspNetCore.Mvc;
 
-namespace FitPass.Api.Controllers
+namespace FitPass.Api.Controllers.Admin
 {
     [ApiController]
     [Route("api/auth")]
