@@ -12,7 +12,8 @@ FitPass é uma API REST desenvolvida em .NET 8 para gerenciamento de academias, 
 - Desativação e reativação lógica de registros
 - Documentação interativa via Swagger
 
-> **Nota:** Esta API possui uma aplicação frontend em desenvolvimento separado, disponível em outro repositório.
+> **Nota:** Esta API possui uma aplicação frontend em desenvolvimento separado, disponível em outro repositório.<br>
+> Link do repositório - Front-End: https://github.com/maranzatto/Fitpass
 
 ---
 
