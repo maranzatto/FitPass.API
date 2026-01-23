@@ -1,6 +1,6 @@
 ﻿using FitPass.Domain.Enums;
 
-namespace FitPass.Application.DTOs
+namespace FitPass.Application.DTOs.Admin.User
 {
     public record RegisterUserRequest(
         string Email,

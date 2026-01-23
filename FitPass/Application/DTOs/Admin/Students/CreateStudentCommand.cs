@@ -1,6 +1,6 @@
 ﻿using FitPass.Domain.Enums;
 
-namespace FitPass.Application.DTOs.Students
+namespace FitPass.Application.DTOs.Admin.Students
 {
     public record CreateStudentCommand(
         string Name,

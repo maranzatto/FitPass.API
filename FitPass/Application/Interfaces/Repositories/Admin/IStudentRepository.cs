@@ -1,6 +1,6 @@
 ﻿using FitPass.Domain.Entities;
 
-namespace FitPass.Application.Interfaces.Repositories
+namespace FitPass.Application.Interfaces.Repositories.Admin
 {
     public interface IStudentRepository
     {

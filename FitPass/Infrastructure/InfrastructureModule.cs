@@ -1,4 +1,5 @@
-﻿using FitPass.Application.Interfaces.Repositories;
+﻿using FitPass.Application.Interfaces.Repositories.Admin;
+using FitPass.Application.Interfaces.Repositories.Users;
 using FitPass.Application.Interfaces.Security;
 using FitPass.Infrastructure.Data;
 using FitPass.Infrastructure.Repositories;
@@ -21,8 +22,12 @@ namespace FitPass.Infrastructure
                        .UseSnakeCaseNamingConvention()
             );
 
+            // Admin
             services.AddScoped<IStudentRepository, StudentRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
+
+            // Users
+            services.AddScoped<IUserProfileRepository, UserRepository>();
 
             services.AddScoped<ITokenService, JwtTokenService>();
             services.AddScoped<IPasswordHasher, PasswordHasher>();

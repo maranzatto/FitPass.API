@@ -1,4 +1,4 @@
-﻿namespace FitPass.Application.DTOs.Students
+﻿namespace FitPass.Application.DTOs.Admin.Students
 {
     public class StudentDto
     {

@@ -1,4 +1,4 @@
-﻿using FitPass.Application.Interfaces.Repositories;
+﻿using FitPass.Application.Interfaces.Repositories.Admin;
 using FitPass.Domain.Entities;
 using FitPass.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
