@@ -1,4 +1,5 @@
 ﻿using FitPass.Application.Interfaces.Repositories.Admin;
+using static FitPass.Application.Exceptions.BusinessException;
 
 namespace FitPass.Application.UseCases.Admin
 {
@@ -14,7 +15,7 @@ namespace FitPass.Application.UseCases.Admin
         public async Task Execute(Guid id)
         {
             var student = await _repository.GetByIdAsync(id)
-                ?? throw new Exception("Proposta não encontrada.");
+                ?? throw new StudentNotFoundException();
 
             student.Deactivate();
 

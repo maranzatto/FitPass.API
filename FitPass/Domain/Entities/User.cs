@@ -1,4 +1,6 @@
 ﻿using FitPass.Domain.Enums;
+using FitPass.Domain.Exceptions.Common;
+using FitPass.Domain.Exceptions.User;
 
 namespace FitPass.Domain.Entities
 {
@@ -25,19 +27,16 @@ namespace FitPass.Domain.Entities
             Roles role)
         {
             if (id == Guid.Empty)
-                throw new ArgumentException("Id inválido.");
+                throw new InvalidIdException(nameof(User));
 
-            if (string.IsNullOrWhiteSpace(email))
-                throw new ArgumentException("Email é obrigatório.");
-
-            if (!email.Contains("@"))
-                throw new ArgumentException("Email inválido.");
+            if (string.IsNullOrWhiteSpace(email) || !email.Contains("@"))
+                throw new InvalidUserEmailException();
 
             if (string.IsNullOrWhiteSpace(passwordHash))
-                throw new ArgumentException("Senha inválida.");
+                throw new InvalidUserPasswordException();
 
             if (!Enum.IsDefined(typeof(Roles), role))
-                throw new ArgumentException("Role inválida.");
+                throw new InvalidUserRoleException();
 
             Id = id;
             Email = email;
@@ -50,7 +49,7 @@ namespace FitPass.Domain.Entities
         public void ChangeRole(Roles role)
         {
             if (!Enum.IsDefined(typeof(Roles), role))
-                throw new ArgumentException("Role inválida.");
+                throw new InvalidUserRoleException();
 
             Role = role;
             Touch();
@@ -59,7 +58,7 @@ namespace FitPass.Domain.Entities
         public void ChangePassword(string newPasswordHash)
         {
             if (string.IsNullOrWhiteSpace(newPasswordHash))
-                throw new ArgumentException("Senha inválida.");
+                throw new InvalidUserPasswordException();
 
             PasswordHash = newPasswordHash;
             Touch();
@@ -68,7 +67,7 @@ namespace FitPass.Domain.Entities
         public void Deactivate()
         {
             if (!IsActive)
-                throw new InvalidOperationException("Usuário já está inativo.");
+                throw new UserAlreadyInactiveException();
 
             IsActive = false;
             Touch();
@@ -77,7 +76,7 @@ namespace FitPass.Domain.Entities
         public void Activate()
         {
             if (IsActive)
-                throw new InvalidOperationException("Usuário já está ativo.");
+                throw new UserAlreadyActiveException();
 
             IsActive = true;
             Touch();
