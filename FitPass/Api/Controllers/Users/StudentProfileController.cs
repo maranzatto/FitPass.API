@@ -32,8 +32,7 @@ namespace FitPass.Api.Controllers.User
             return Ok(profile);
         }
         [HttpPatch("password")]
-        public async Task<IActionResult> ChangePassword(
-    [FromBody] ChangeMyPasswordRequest request)
+        public async Task<IActionResult> ChangePassword([FromBody] ChangeMyPasswordRequest request)
         {
             var userId = Guid.Parse(
                 User.FindFirstValue(ClaimTypes.NameIdentifier)!

@@ -1,5 +1,6 @@
 ﻿using FitPass.Domain.Enums;
-using System.Reflection;
+using FitPass.Domain.Exceptions.Common;
+using FitPass.Domain.Exceptions.Student;
 
 namespace FitPass.Domain.Entities
 {
@@ -34,42 +35,39 @@ namespace FitPass.Domain.Entities
         }
 
         public Student(
-           Guid id,
-           int code,
-           string name,
-           string email,
-           string document,
-           string phoneNumber,
-           DateTime birthDate,
-           Gender gender,
-           PaymentSituation initialStatus = PaymentSituation.Pending)
+            Guid id,
+            int code,
+            string name,
+            string email,
+            string document,
+            string phoneNumber,
+            DateTime birthDate,
+            Gender gender,
+            PaymentSituation initialStatus = PaymentSituation.Pending)
         {
             if (id == Guid.Empty)
-                throw new ArgumentException("Id inválido.");
+                throw new InvalidIdException(nameof(Student));
 
             if (code < 100000 || code > 999999)
-                throw new ArgumentException("Code inválido.");
+                throw new InvalidStudentCodeException();
 
             if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Nome é obrigatório.");
+                throw new InvalidStudentNameException();
 
-            if (string.IsNullOrWhiteSpace(email))
-                throw new ArgumentException("Email é obrigatório.");
-
-            if (!email.Contains("@"))
-                throw new ArgumentException("Email inválido.");
+            if (string.IsNullOrWhiteSpace(email) || !email.Contains("@"))
+                throw new InvalidEmailException(nameof(Student));
 
             if (string.IsNullOrWhiteSpace(document))
-                throw new ArgumentException("Documento é obrigatório.");
+                throw new InvalidStudentDocumentException();
 
             if (string.IsNullOrWhiteSpace(phoneNumber))
-                throw new ArgumentException("Telefone é obrigatório.");
+                throw new InvalidStudentPhoneException();
 
             if (!Enum.IsDefined(typeof(Gender), gender))
-                throw new ArgumentException("Gênero inválido.");
+                throw new InvalidStudentGenderException();
 
             if (birthDate >= DateTime.UtcNow)
-                throw new ArgumentException("Data de nascimento inválida.");
+                throw new InvalidBirthDateException(nameof(Student));
 
             Id = id;
             Code = code;
@@ -88,7 +86,7 @@ namespace FitPass.Domain.Entities
         public void ChangeName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
-                throw new ArgumentException("Nome inválido.");
+                throw new InvalidStudentNameException();
 
             Name = name;
             Touch();
@@ -96,8 +94,8 @@ namespace FitPass.Domain.Entities
 
         public void ChangeEmail(string email)
         {
-            if (string.IsNullOrWhiteSpace(email))
-                throw new ArgumentException("Email inválido.");
+            if (string.IsNullOrWhiteSpace(email) || !email.Contains("@"))
+                throw new InvalidEmailException(nameof(Student));
 
             Email = email;
             UpdatedAt = DateTime.UtcNow;
@@ -120,10 +118,10 @@ namespace FitPass.Domain.Entities
         public void MarkAsPaid()
         {
             if (IsDeleted)
-                throw new InvalidOperationException("Aluno inativo.");
+                throw new StudentInactiveException();
 
             if (Status == PaymentSituation.Paid)
-                throw new InvalidOperationException("Pagamento já registrado.");
+                throw new StudentAlreadyPaidException();
 
             Status = PaymentSituation.Paid;
             Touch();
@@ -132,7 +130,7 @@ namespace FitPass.Domain.Entities
         public void Deactivate()
         {
             if (IsDeleted)
-                throw new InvalidOperationException("Aluno já está inativo.");
+                throw new StudentAlreadyInactiveException();
 
             IsDeleted = true;
             Touch();
@@ -141,7 +139,7 @@ namespace FitPass.Domain.Entities
         public void Reactive()
         {
             if (!IsDeleted)
-                throw new InvalidOperationException("Aluno não está inativo.");
+                throw new StudentNotInactiveException();
 
             IsDeleted = false;
             Touch();

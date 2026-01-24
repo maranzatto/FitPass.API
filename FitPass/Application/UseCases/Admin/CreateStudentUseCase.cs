@@ -1,6 +1,7 @@
 ﻿using FitPass.Application.DTOs.Admin.Students;
 using FitPass.Application.Interfaces.Repositories.Admin;
 using FitPass.Domain.Entities;
+using static FitPass.Application.Exceptions.BusinessException;
 
 namespace FitPass.Application.UseCases.Admin
 {
@@ -18,10 +19,10 @@ namespace FitPass.Application.UseCases.Admin
         public async Task<Guid> Execute(CreateStudentCommand command)
         {
             if (await _repository.ExistsByDocumentAsync(command.Document))
-                throw new Exception("Já existe um aluno cadastrado com este documento.");
+                throw new StudentDocumentAlreadyExistsException();
 
             if (await _repository.ExistsByEmailAsync(command.Email))
-                throw new Exception("Email já cadastrado.");
+                throw new StudentEmailAlreadyExistsException();
 
             var id = Guid.NewGuid();
 
